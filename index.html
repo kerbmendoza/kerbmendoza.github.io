@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kerby Mendoza | Licensed Civil Engineer, Maths Content and Python Automation</title>
+<meta name="description" content="Portfolio of Kerby Mendoza: Licensed Civil Engineer with four years of mathematics content development, quality assurance and Python automation.">
+<style>
+  :root {
+    --bg: #faf8f4;
+    --surface: #ffffff;
+    --ink: #1c2321;
+    --muted: #5d6965;
+    --line: #e3dfd6;
+    --accent: #0f6e63;
+    --accent-soft: #e2f1ee;
+    --radius: 14px;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131817;
+      --surface: #1b2220;
+      --ink: #ecefec;
+      --muted: #a0aba7;
+      --line: #2c3633;
+      --accent: #5fc9b9;
+      --accent-soft: #1d3531;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  header.nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
+  .brand { font-family: var(--serif); font-weight: 700; font-size: 1.1rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .nav nav { display: flex; gap: 22px; overflow-x: auto; }
+  .nav nav a { color: var(--muted); text-decoration: none; font-size: 0.92rem; white-space: nowrap; }
+  .nav nav a:hover { color: var(--accent); }
+
+  /* Hero */
+  .hero { padding: 84px 0 56px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.78rem; font-weight: 600; color: var(--accent); margin: 0 0 14px; }
+  h1 { font-family: var(--serif); font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.08; margin: 0 0 18px; letter-spacing: -0.01em; }
+  .lede { font-size: 1.18rem; color: var(--muted); max-width: 46em; margin: 0 0 28px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 999px; font-weight: 600; font-size: 0.95rem; text-decoration: none; border: 1px solid var(--accent); }
+  .btn.primary { background: var(--accent); color: var(--bg); }
+  .btn.ghost { color: var(--accent); }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 48px; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
+  .stat b { display: block; font-family: var(--serif); font-size: 1.5rem; line-height: 1.2; margin-bottom: 6px; }
+  .stat span { color: var(--muted); font-size: 0.93rem; }
+
+  /* Sections */
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 { font-family: var(--serif); font-size: 1.9rem; margin: 0 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 30px; max-width: 44em; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; }
+  .card h3 { font-size: 1.12rem; margin: 0 0 6px; line-height: 1.3; }
+  .meta { font-size: 0.82rem; color: var(--accent); font-weight: 600; letter-spacing: 0.03em; margin: 0 0 12px; }
+  .card p { margin: 0 0 12px; color: var(--muted); font-size: 0.96rem; }
+  .card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.94rem; }
+  .card li { margin-bottom: 4px; }
+
+  .steps { counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 26px 28px; }
+  .step { counter-increment: step; }
+  .step::before { content: "0" counter(step); font-family: var(--serif); font-size: 1.5rem; color: var(--accent); display: block; margin-bottom: 4px; }
+  .step h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .step p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; }
+  .chips li { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 5px 14px; font-size: 0.88rem; font-weight: 600; }
+  h4 { margin: 0 0 10px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 32px; }
+  .list { list-style: none; margin: 0; padding: 0; }
+  .list li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .list li:last-child { border-bottom: 0; }
+  .list small { display: block; color: var(--muted); }
+
+  .timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+  .timeline li { position: relative; padding: 0 0 30px 28px; }
+  .timeline li:last-child { padding-bottom: 0; }
+  .timeline li::before { content: ""; position: absolute; left: -7px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+  .timeline .when { font-size: 0.82rem; font-weight: 600; color: var(--accent); letter-spacing: 0.03em; }
+  .timeline h3 { margin: 2px 0 6px; font-size: 1.1rem; }
+  .timeline p { margin: 0; color: var(--muted); font-size: 0.96rem; max-width: 46em; }
+
+
+  footer { padding: 36px 0 60px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Kerby Mendoza</a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#code">Code</a>
+      <a href="#books">Textbooks</a>
+      <a href="#process">Process</a>
+      <a href="#skills">Skills</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="eyebrow">Portfolio · Open to work</p>
+      <h1>Licensed Civil Engineer, maths content developer and Python automation builder</h1>
+      <p class="lede">
+        I write, check and proof mathematics content, and I build Python tools that automate the repeatable parts of that work.
+        From May 2022 to December 2026 I worked remotely with an Australian team at Mathspace on textbooks for Years 3 to 12.
+        I passed the Civil Engineer licensure examination in April 2024.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#work">See my work</a>
+        <a class="btn ghost" href="https://github.com/kerbmendoza">GitHub</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>450+ lesson sets</b><span>Final quality assurance across six senior mathematics textbooks</span></div>
+        <div class="stat"><b>4 print editions</b><span>Answer checking and proofing in two rounds for Years 7 to 10 books</span></div>
+        <div class="stat"><b>Python and LLMs</b><span>Tooling with automated regression checks, measured against human review</span></div>
+      </div>
+    </div>
+
+    <section id="work">
+      <h2>Selected work</h2>
+      <p class="sub">Projects from four and a half years at Mathspace, an Australian education technology company.</p>
+      <div class="grid">
+
+        <article class="card">
+          <h3>AI-assisted problem selection</h3>
+          <p class="meta">2026 · Builder</p>
+          <p>Built Python tooling that uses large language models to help select practice problems for senior secondary lessons.</p>
+          <ul>
+            <li>Every result went through human review, and I measured the tooling against those reviewer decisions.</li>
+            <li>Kept a reference set with an automated regression check, so each change could be tested.</li>
+            <li>Reduced the running cost substantially by comparing model options on the same tasks and confirming equal results.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Final quality assurance, senior textbooks</h3>
+          <p class="meta">2026 · Final QA</p>
+          <p>Made the final check on more than 450 lesson sets across six senior mathematics textbooks before release.</p>
+          <ul>
+            <li>Checked each set against its source material and a written rule set.</li>
+            <li>Set up and ran a tracking board of more than 450 work items, with written guides for the reviewers.</li>
+            <li>Recorded each finding with its evidence and fed the findings back to improve the process.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Interactive problem authoring</h3>
+          <p class="meta">2024 to 2026 · Author and peer reviewer</p>
+          <p>Wrote interactive problems with randomised values, step-by-step hints and auto-marked answers for Australian and US courses.</p>
+          <ul>
+            <li>Topics ranged from congruent triangles, box plots and nets of solids to logarithms and annuities.</li>
+            <li>Ordered problem sets by difficulty, specified the diagrams, and peer-reviewed colleagues' work.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Problem reviews</h3>
+          <p class="meta">2025 to 2026 · Reviewer</p>
+          <p>Reviewed existing problems against a four-point checklist and revised them where needed.</p>
+          <ul>
+            <li>Are the instructions clear?</li>
+            <li>Do the hints work at the students' year level?</li>
+            <li>Are the accepted answers correct, including rounding?</li>
+            <li>Does the problem sit in the right lesson?</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Curriculum mapping</h3>
+          <p class="meta">2022 to 2023 · Content writer</p>
+          <p>Mapped existing content against two new curriculum standards, in Victoria and New South Wales, to confirm coverage and find gaps.</p>
+        </article>
+
+        <article class="card">
+          <h3>Diagrams and interactive models</h3>
+          <p class="meta">2022 to 2026 · Content writer</p>
+          <p>Requested and checked technical diagrams, wrote alt text, and built interactive geometry models in GeoGebra, including one for the volume of prisms and cylinders.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="code">
+      <h2>Code</h2>
+      <p class="sub">Small open projects on GitHub. Each has tests, sample data and a README that explains the method and its limits.</p>
+      <div class="grid">
+        <article class="card">
+          <h3><a href="https://github.com/kerbmendoza/llm-answer-checker">LLM answer checker</a></h3>
+          <p class="meta">Python · Evaluation</p>
+          <p>Checks a language model's answers to maths questions against a reference set and reports regressions between runs. Runs offline with a built-in stand-in model.</p>
+        </article>
+        <article class="card">
+          <h3><a href="https://github.com/kerbmendoza/duplicate-question-finder">Duplicate question finder</a></h3>
+          <p class="meta">Python · Quality checking</p>
+          <p>Finds near-duplicate questions in a question bank, including the same question with new numbers, and groups them for a reviewer.</p>
+        </article>
+        <article class="card">
+          <h3><a href="https://github.com/kerbmendoza/earthwork-volume-calculator">Earthwork volume calculator</a></h3>
+          <p class="meta">Python · Civil engineering</p>
+          <p>Cut and fill volumes by the average end area method, with shrink and swell, a mass-haul ordinate and the import or export quantity.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="books">
+      <h2>Textbooks</h2>
+      <p class="sub">Book content I worked on for Australian schools, from first drafts to print proofs.</p>
+      <ul class="timeline">
+        <li>
+          <span class="when">2022</span>
+          <h3>Lesson and worksheet conversion</h3>
+          <p>Rebuilt existing lessons, worksheets and answer keys in a new lesson format for senior secondary books.</p>
+        </li>
+        <li>
+          <span class="when">2022 to 2023</span>
+          <h3>Senior books for a new Victorian study design</h3>
+          <p>Mapped content to the new study design, checked outcomes, and wrote worksheets for the Mathematical Methods chapters.</p>
+        </li>
+        <li>
+          <span class="when">2023</span>
+          <h3>Years 7 to 10 editions</h3>
+          <p>Drafted and revised lessons and worksheets through the review rounds, including chapters on measurement, volume, ratio and data. Wrote worked examples and linked them to practice problems.</p>
+        </li>
+        <li>
+          <span class="when">2023</span>
+          <h3>Print review and proofing</h3>
+          <p>Proofed printed Years 7 to 10 books in two rounds across four editions: recalculating answers, reviewing page proofs and updating the source files.</p>
+        </li>
+        <li>
+          <span class="when">2024</span>
+          <h3>Chapter reviews, Years 7 to 10</h3>
+          <p>Refined, sourced and scoped the chapter review question sets, from Year 7 algorithms to Year 10 trigonometry, logarithms and networks.</p>
+        </li>
+        <li>
+          <span class="when">2025 to 2026</span>
+          <h3>Senior books</h3>
+          <p>Built problem sets and chapter reviews for senior secondary courses in New South Wales, Victoria and Queensland.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="process">
+      <h2>How I work</h2>
+      <p class="sub">The same habits apply whether I am writing one problem, checking a calculation or running a tool.</p>
+      <div class="steps">
+        <div class="step"><h3>Start from the reader</h3><p>Decide what a student at this level needs to practise, then write the problem around it.</p></div>
+        <div class="step"><h3>Work to the standard</h3><p>Follow the written style guide and rule set, so the work reads as one voice.</p></div>
+        <div class="step"><h3>Review in rounds</h3><p>Check the maths first, then the teaching, then style, with a final quality pass.</p></div>
+        <div class="step"><h3>Automate the repeatable</h3><p>Hand the routine steps to scripts and models, and keep human judgement for the maths.</p></div>
+        <div class="step"><h3>Leave a clear trail</h3><p>Write handover notes: the current status, where the files are, and what is left.</p></div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Curricula and skills</h2>
+      <p class="sub">Frameworks I have written or reviewed content for, and the tools I use.</p>
+      <h4>Curricula</h4>
+      <ul class="chips">
+        <li>Australian Curriculum, Years 3 to 12</li>
+        <li>New South Wales syllabus</li>
+        <li>Victorian Curriculum and VCE</li>
+        <li>Queensland senior</li>
+        <li>Virginia SOL</li>
+        <li>Common Core</li>
+      </ul>
+      <h4>Content and automation</h4>
+      <ul class="chips">
+        <li>Python</li>
+        <li>LLM APIs and evaluation</li>
+        <li>Claude and Claude Code</li>
+        <li>SQL</li>
+        <li>Excel</li>
+        <li>GeoGebra</li>
+        <li>GitHub</li>
+      </ul>
+      <h4>Engineering</h4>
+      <ul class="chips">
+        <li>AutoCAD</li>
+        <li>STAAD.Pro</li>
+        <li>Revit</li>
+        <li>Calculation checking</li>
+        <li>Quantity calculations</li>
+      </ul>
+    </section>
+
+    <section id="background">
+      <h2>Background</h2>
+      <div class="two">
+        <div>
+          <h4>Experience</h4>
+          <ul class="list">
+            <li><b>Digital Content Writer (Mathematics), Mathspace</b><small>May 2022 to December 2026 · Remote, with an Australian team</small></li>
+            <li><b>Intern, Teodoro Construction Corporation</b><small>2022 · Structural analysis review and site work</small></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Licence and education</h4>
+          <ul class="list">
+            <li><b>Licensed Civil Engineer</b><small>Passed the licensure examination, April 2024</small></li>
+            <li><b>BS Civil Engineering</b><small>Technological University of the Philippines - Manila, 2022</small></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p class="sub">Open to maths content, quality assurance, Python automation and junior engineering work, remote or in Cavite and Metro Manila.</p>
+      <ul class="list" style="max-width:520px">
+        <li><b>LinkedIn</b><small><a href="https://www.linkedin.com/in/mendozakerby">linkedin.com/in/mendozakerby</a></small></li>
+        <li><b>GitHub</b><small><a href="https://github.com/kerbmendoza">github.com/kerbmendoza</a></small></li>
+        <li><b>Location</b><small>Dasmariñas City, Cavite, Philippines</small></li>
+        <li><b>CV</b><small>Available on request through LinkedIn</small></li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Kerby Mendoza</div>
+</footer>
+
+</body>
+</html>
